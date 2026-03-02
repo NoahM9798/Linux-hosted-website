@@ -1,0 +1,174 @@
+﻿@{
+    // Detta gör att sidan visas utan MVC-standardmenyer
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Till Engla</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+        }
+
+        #page1 { cursor: pointer; }
+
+        .envelope {
+            font-size: clamp(80px, 20vw, 120px);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        #page2 {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: clamp(1.5rem, 8vw, 2.5rem);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        h3 {
+            color: #d32f2f;
+            font-size: clamp(1rem, 5vw, 1.3rem);
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 100px;
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        #noBtn {
+            background-color: #bdbdbd;
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+
+        .celebration-gif {
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .hidden { display: none !important; }
+        .visible {
+            display: block !important;
+            opacity: 1 !important; 
+            transform: translateY(0) !important;
+        }
+
+        /* HÄR ÄR FIXEN: Vi använder @@ för att undvika C#-fel */
+        @@media (hover: hover) {
+            button:hover { transform: scale(1.1); }
+            .envelope:hover { transform: scale(1.1) rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container" onclick="showQuestion()">
+        <div class="envelope">✉️</div>
+        <p style="font-size: 1.3rem; color: #555; margin: 0;">Till Engla</p>
+        <p style="color: #999; font-size: 0.9rem;">(Tryck på brevet)</p>
+    </div>
+
+    <div id="page2" class="container">
+        <div id="questionText">
+            <h3>Vill du göra mig den lyckligaste kollegan på Foodora Market</h3>
+            <h1>och bli min dejt på<br>Alla hjärtans dag?</h1>
+        </div>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">JA!</button>
+            <button id="noBtn" onmouseover="moveNoButton()" ontouchstart="moveNoButton()">Nej</button>
+        </div>
+    </div>
+
+    <script>
+        function showQuestion() {
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+            p1.style.opacity = '0';
+            p1.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                p1.classList.add('hidden');
+                p2.classList.add('visible');
+            }, 600);
+        }
+
+        function celebrate() {
+            const questionText = document.getElementById('questionText');
+            questionText.innerHTML = "<h1>YAYYY! ❤️</h1>";
+            document.querySelector('.btn-container').classList.add('hidden');
+            document.body.style.backgroundColor = "#ffcdd2";
+            
+            const gif = document.createElement('img');
+            gif.src = 'https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExanlxb3o4bGQ2MXkwOTN5eHE2aGd2d2owd3d3enNsMmJ1YTRhMnRxeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8rN9VXNb7dfU792YQt/giphy.gif';
+            gif.className = 'celebration-gif';
+            questionText.appendChild(gif);
+        }
+
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            const padding = 20;
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.backgroundColor = '#e57373';
+        }
+    </script>
+</body>
+</html>
